@@ -23,17 +23,11 @@
       --nq-white:#FFFFFF;
       --nq-cta-green:#4EB96F;
     }
-    /* Local fonts (Output/fonts/) — English: Sora, Bangla: LiAdor Trikonomiti */
+    /* Fonts — English: Sora (local, Output/fonts/); Bangla: Hind Siliguri (Google Fonts <link> above) */
     @font-face{
       font-family:'Sora';
       src:url('fonts/Sora-VariableFont_wght.ttf') format('truetype-variations');
       font-weight:100 800; font-style:normal; font-display:swap;
-    }
-    @font-face{
-      font-family:'LiAdorTrikonomiti';
-      src:url('fonts/AdorTrikonomiti.woff2') format('woff2'),
-          url('fonts/AdorTrikonomiti.woff') format('woff');
-      font-weight:normal; font-style:normal; font-display:swap;
     }
     *, *::before, *::after{ box-sizing:border-box; }
     html{ scroll-behavior:smooth; }
@@ -59,7 +53,7 @@
     a:focus-visible, button:focus-visible, summary:focus-visible{
       outline:3px solid var(--nq-navy); outline-offset:3px; border-radius:8px;
     }
-    .nq-brand{ font-family:'LiAdorTrikonomiti','Hind Siliguri',sans-serif; }
+    .nq-brand{ font-family:'Hind Siliguri',sans-serif; }
     .nq-wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
     section{ padding:72px 0; }
     section.nq-tight{ padding:48px 0; }
@@ -499,10 +493,10 @@
       .nq-footer-bottom{ flex-direction:column; text-align:center; }
     }
     /* Language specific */
-    html[lang="bn"] body{ font-family:'LiAdorTrikonomiti','Hind Siliguri',system-ui,sans-serif; }
-    html[lang="bn"] .nq-brand{ font-family:'LiAdorTrikonomiti','Hind Siliguri',sans-serif; }
-    html[lang="bn"] .nap-brand{ font-family:'LiAdorTrikonomiti','Hind Siliguri',sans-serif; }
-    html[lang="bn"] .npp-brand{ font-family:'LiAdorTrikonomiti','Hind Siliguri',sans-serif; }
+    html[lang="bn"] body{ font-family:'Hind Siliguri','Sora',system-ui,sans-serif; }
+    html[lang="bn"] .nq-brand{ font-family:'Hind Siliguri',sans-serif; }
+    html[lang="bn"] .nap-brand{ font-family:'Hind Siliguri',sans-serif; }
+    html[lang="bn"] .npp-brand{ font-family:'Hind Siliguri',sans-serif; }
   </style>
 </head>
 <body>

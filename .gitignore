@@ -1,0 +1,13 @@
+# Reference drafts — never publish
+/Ref Contents Bn/
+/Ref Contents En/
+
+# Private tooling / local settings
+.claude/
+
+# Duplicate of Output/images/ sitting at repo root (the site uses Output/images/ only)
+/images/
+
+# OS junk
+Thumbs.db
+.DS_Store

@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Niqesh - Business management apps for stores and restaurants. Manage sales, inventory, dues, expenses and more with Niqesh Store RMS and Niqesh Restaurant RMS.">
+  <title>Niqesh - Business Management Apps for Stores &amp; Restaurants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/fav.png">
+  <link rel="icon" type="image/x-icon" href="images/fav.png">
+  <style>
+    :root{
+      --nq-green:#4EB96F;
+      --nq-green-deep:#277A43;
+      --nq-green-soft:#E6F5EC;
+      --nq-navy:#1D344F;
+      --nq-text:#0E1C34;
+      --nq-muted:#4A5A70;
+      --nq-line:#E3E8EE;
+      --nq-soft:#F3F8F5;
+      --nq-white:#FFFFFF;
+      --nq-cta-green:#4EB96F;
+    }
+    /* Fonts — English: Sora (local, Output/fonts/); Bangla: Hind Siliguri (Google Fonts <link> above) */
+    @font-face{
+      font-family:'Sora';
+      src:url('fonts/Sora-VariableFont_wght.ttf') format('truetype-variations');
+      font-weight:100 800; font-style:normal; font-display:swap;
+    }
+    *, *::before, *::after{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    @media (prefers-reduced-motion:reduce){
+      *, *::before, *::after{ animation:none !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+    }
+    body{
+      margin:0;
+      background:var(--nq-white);
+      color:var(--nq-text);
+      font-family:'Sora','Hind Siliguri', system-ui, sans-serif;
+      font-size:18px;
+      line-height:1.8;
+      overflow-x:hidden;
+    }
+    h1,h2,h3{
+      color:var(--nq-navy);
+      font-weight:700;
+      line-height:1.3;
+      margin:0 0 16px;
+    }
+    a{ color:var(--nq-green); text-decoration:none; }
+    a:focus-visible, button:focus-visible, summary:focus-visible{
+      outline:3px solid var(--nq-navy); outline-offset:3px; border-radius:8px;
+    }
+    .nq-brand{ font-family:'Hind Siliguri',sans-serif; }
+    .nq-wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+    section{ padding:72px 0; }
+    section.nq-tight{ padding:48px 0; }
+    .nq-sr{
+      position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+      overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+    /* ===== HEADER ===== */
+    .nq-header{
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      background:var(--nq-navy);
+      border-bottom:1px solid rgba(255,255,255,.1);
+    }
+    .nq-header-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; height:60px;
+    }
+    .nq-logo{ display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0; }
+    .nq-logo-img{ height:40px; width:auto; max-width:190px; object-fit:contain; display:block; flex-shrink:0; }
+    .nq-nav-link svg{ width:18px; height:18px; flex-shrink:0; }
+    .nq-nav{ display:flex; align-items:center; gap:8px; }
+    .nq-nav-link{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:8px 14px; border-radius:8px;
+      font-weight:600; font-size:.9em; color:#fff;
+      transition:background .2s ease, color .2s ease;
+    }
+    .nq-nav-link:hover{ background:rgba(255,255,255,.1); color:var(--nq-green); }
+    .nq-lang-btn{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 10px; border-radius:8px;
+      border:1px solid rgba(255,255,255,.2); background:transparent;
+      font-weight:600; font-size:.8em; color:#fff;
+      cursor:pointer; transition:all .2s ease;
+    }
+    .nq-lang-btn:hover{ border-color:var(--nq-green); color:var(--nq-green); background:rgba(78,185,111,.1); }
+    .nq-lang-btn svg{ width:16px; height:16px; }
+    .nq-whatsapp-btn{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 16px; border-radius:10px;
+      background:var(--nq-green); color:var(--nq-white) !important;
+      font-weight:700; font-size:.9em;
+      transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .nq-whatsapp-btn:hover{ background:#3da85e; transform:translateY(-2px); box-shadow:0 8px 20px rgba(78,185,111,.35); }
+    .nq-whatsapp-btn svg{ width:18px; height:18px; }
+    @media (max-width:767px){
+      .nq-header-inner{ height:52px; }
+      .nq-logo-img{ height:30px; max-width:100px; }
+      .nq-nav{ gap:2px; }
+      .nq-nav-link span{ display:none; }
+      .nq-nav-link{ padding:7px 6px; }
+      .nq-header-inner{ gap:8px; }
+      .nq-lang-btn{ padding:5px 7px; font-size:.72em; }
+      .nq-whatsapp-btn span{ display:none; }
+      .nq-whatsapp-btn{ padding:8px; }
+    }
+    /* ===== HERO ===== */
+    .nq-hero{
+      text-align:center;
+      padding:140px 0 80px;
+      background:linear-gradient(180deg, var(--nq-soft) 0%, var(--nq-white) 100%);
+      margin-top:60px;
+    }
+    .nq-hero-brand{ font-size:clamp(28px,5vw,40px); color:var(--nq-navy); margin-bottom:10px; }
+    .nq-hero h1{ font-size:clamp(28px,4.2vw,44px); max-width:760px; margin:0 auto 18px; }
+    .nq-hero p{ max-width:600px; margin:0 auto 36px; color:var(--nq-text); font-size:1.05em; }
+    .nq-cta{
+      display:inline-flex; align-items:center; gap:6px;
+      font-weight:800; color:var(--nq-green);
+      font-size:clamp(36px,6vw,56px); white-space:nowrap; letter-spacing:-0.5px;
+    }
+    .nq-cta-arrow{ animation:nqBlink 1.6s ease-in-out infinite; display:inline-block; }
+    @keyframes nqBlink{ 0%,100%{opacity:1;} 50%{opacity:.15;} }
+    .nq-cta-sub{ margin-top:18px; font-size:0.95em; color:var(--nq-navy); }
+    /* Ticker */
+    .nq-ticker{
+      display:flex; justify-content:center; align-items:center;
+      min-height:calc(3.45em + 16px); margin:0 auto 26px; padding:0 16px;
+    }
+    .nq-ticker-text{
+      display:inline-block; max-width:640px;
+      background:rgba(78,185,111,0.18); color:var(--nq-navy);
+      font-weight:600; font-size:1.15em; line-height:1.5;
+      padding:8px 18px; border-radius:8px; text-align:center;
+      opacity:0; transform:translateY(10px);
+      transition:opacity .5s ease, transform .5s ease;
+    }
+    .nq-ticker-text.nq-show{ opacity:1; transform:translateY(0); }
+    @media(max-width:560px){
+      .nq-ticker{ min-height:calc(3.15em + 14px); }
+      .nq-ticker-text{ font-size:1.05em; padding:7px 14px; }
+      .nq-hero{ padding:120px 0 60px; margin-top:52px; }
+    }
+    /* ===== VIDEO ===== */
+    .nq-video{
+      position:relative; max-width:880px; margin:0 auto;
+      aspect-ratio:16/9; border-radius:20px; overflow:hidden;
+      background:var(--nq-navy); box-shadow:0 24px 60px rgba(29,52,79,.18);
+    }
+    .nq-video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+    /* ===== SECTION TITLES ===== */
+    .nq-section-title{ text-align:center; max-width:640px; margin:0 auto 48px; }
+    .nq-eyebrow{ display:inline-block; color:var(--nq-green); font-weight:700; letter-spacing:.5px; margin-bottom:10px; font-size:0.9em; }
+    /* ===== FEATURE GRID ===== */
+    .nq-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .nq-card{
+      background:var(--nq-white); border:1px solid var(--nq-line); border-radius:16px; padding:30px 26px;
+      transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .nq-card:hover{ border-color:var(--nq-green); transform:translateY(-4px); box-shadow:0 14px 34px rgba(29,52,79,.10); }
+    .nq-icon-badge{
+      width:52px; height:52px; border-radius:12px; background:var(--nq-soft);
+      display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+    }
+    .nq-icon-badge svg{ color:var(--nq-green); width:26px; height:26px; }
+    .nq-card h3{ font-size:1.1em; margin-bottom:8px; }
+    .nq-card p{ margin:0; font-size:0.95em; }
+    /* ===== APPS SECTION ===== */
+    .nap-section{ background:var(--nq-white); }
+    .nap-hero{
+      padding:80px 0 88px;
+      background:
+        radial-gradient(60% 50% at 12% 0%, rgba(78,185,111,.15) 0%, rgba(78,185,111,0) 70%),
+        radial-gradient(50% 45% at 92% 8%, rgba(29,52,79,.08) 0%, rgba(29,52,79,0) 70%),
+        linear-gradient(180deg, var(--nq-soft) 0%, #FFFFFF 100%);
+    }
+    .nap-head{ text-align:center; max-width:740px; margin:0 auto 48px; }
+    .nap-eyebrow{ display:inline-block; color:var(--nq-green-deep); font-weight:700; letter-spacing:.5px; margin-bottom:10px; font-size:.9em; }
+    .nap-hero h1{ font-size:clamp(30px,4.6vw,50px); }
+    .nap-intro{ font-size:1.1em; max-width:640px; margin:0 auto; }
+    .nap-buttons{
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; max-width:960px; margin:0 auto;
+    }
+    .nap-btn{
+      position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:16px; min-height:220px; padding:36px 24px; border-radius:20px; width:100%;
+      text-align:center; text-decoration:none; overflow:hidden;
+      font:inherit; border:0; cursor:pointer; -webkit-appearance:none; appearance:none;
+      background-color:var(--bg); color:var(--fg);
+      box-shadow:0 10px 24px var(--shadow-soft);
+      transition:transform .3s cubic-bezier(.22,.8,.3,1), box-shadow .3s ease, background-color .3s ease, color .3s ease;
+      animation:napRise .7s cubic-bezier(.22,.8,.3,1) backwards;
+    }
+    .nap-store{ --bg:#112849; --fg:#4EB96F; --shadow:rgba(17,40,73,.32); --shadow-soft:rgba(17,40,73,.16); }
+    .nap-dine{ --bg:#084444; --fg:#4EB96F; --shadow:rgba(8,68,68,.32); --shadow-soft:rgba(8,68,68,.16); animation-delay:.12s; }
+    .nap-btn::after{
+      content:""; position:absolute; top:-70px; right:-70px;
+      width:230px; height:230px; border-radius:50%; background:currentColor; opacity:.07;
+      transition:transform .5s ease; pointer-events:none;
+    }
+    .nap-btn:hover, .nap-btn:focus-visible, .nap-btn[aria-expanded="true"]{
+      background-color:var(--fg); color:var(--bg); text-decoration:none;
+      transform:translateY(-6px); box-shadow:0 26px 48px var(--shadow);
+    }
+    .nap-btn[aria-expanded="true"]{ transform:none; }
+    .nap-btn:hover::after, .nap-btn:focus-visible::after{ transform:scale(1.18); }
+    .nap-btn:active{ background-color:var(--fg); color:var(--bg); transform:translateY(-2px); }
+    .nap-btn:focus-visible{ outline:3px solid var(--nq-navy); outline-offset:4px; }
+    .nap-icon{ position:relative; display:flex; align-items:center; justify-content:center; width:100px; height:100px; color:inherit; }
+    .nap-icon::before{ content:""; position:absolute; inset:0; border-radius:50%; border:2px solid currentColor; opacity:.35; transition:transform .3s ease; }
+    .nap-icon::after{ content:""; position:absolute; inset:10px; border-radius:50%; background:currentColor; opacity:.1; }
+    .nap-btn:hover .nap-icon::before, .nap-btn:focus-visible .nap-icon::before{ transform:scale(1.07); }
+    .nap-svg{ position:relative; z-index:1; width:56px; height:56px; }
+    .nap-name{ font-size:clamp(22px,2.8vw,30px); font-weight:800; line-height:1.25; }
+    @keyframes napRise{ from{ opacity:0; transform:translateY(28px); } to{ opacity:1; transform:none; } }
+    /* Extended detail box shown below the cards */
+    .nap-details{ max-width:960px; margin:24px auto 0; }
+    .nap-detail{
+      background:#FFFFFF; border:2px solid var(--detail,#1D344F); border-radius:20px;
+      padding:26px 30px; box-shadow:0 10px 26px rgba(29,52,79,.08);
+    }
+    .nap-detail[hidden]{ display:none !important; }
+    .nap-detail:not([hidden]){ animation:napDetailIn 1s cubic-bezier(.22,.8,.3,1) backwards; }
+    .nap-detail-store{ --detail:#112849; }
+    .nap-detail-dine{ --detail:#084444; }
+    .nap-detail h2{ font-size:1.15em; margin:0 0 6px; }
+    .nap-detail p{ margin:0; font-size:.98em; line-height:1.6; color:var(--nq-text); max-width:760px; }
+    .nap-more{
+      max-width:960px; margin:48px auto 0;
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      background:#FFFFFF; border:1px solid var(--nq-line); border-radius:20px;
+      box-shadow:0 8px 24px rgba(29,52,79,.06); animation:napFade .8s ease .3s backwards;
+    }
+    .nap-more-item{ display:flex; align-items:flex-start; gap:16px; padding:24px 26px; }
+    .nap-more-item + .nap-more-item{ border-left:1px solid var(--nq-line); }
+    .nap-badge{ width:48px; height:48px; border-radius:12px; background:var(--nq-soft); display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+    .nap-badge svg{ width:24px; height:24px; color:var(--nq-green-deep); }
+    .nap-more h2{ font-size:1.05em; margin:0 0 4px; }
+    .nap-more p{ margin:0; font-size:.9em; line-height:1.6; }
+    @keyframes napDetailIn{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+    @keyframes napFade{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+    @media (min-width:768px){
+      .nap-btn{ justify-content:flex-start; }
+      .nap-name{ display:flex; align-items:center; justify-content:center; min-height:2em; }
+    }
+    @media (max-width:767px){
+      body{ font-size:16.5px; }
+      .nap-hero{ padding:56px 0 64px; }
+      .nq-wrap{ padding:0 18px; }
+      .nap-head{ margin-bottom:36px; }
+      .nap-buttons{ grid-template-columns:minmax(0,1fr); gap:18px; }
+      .nap-btn{ min-height:190px; padding:30px 20px; border-radius:18px; }
+      .nap-icon{ width:88px; height:88px; }
+      .nap-svg{ width:48px; height:48px; }
+      .nap-detail{ padding:22px 20px; }
+      .nap-more{ grid-template-columns:minmax(0,1fr); margin-top:36px; }
+      .nap-more-item{ padding:20px 18px; }
+      .nap-more-item + .nap-more-item{ border-left:0; border-top:1px solid var(--nq-line); }
+    }
+    /* ===== PRICING ===== */
+    .npp-section{ padding:72px 0; }
+    .npp-section-tight{ padding:40px 0 72px; }
+    .npp-head{ text-align:center; max-width:680px; margin:0 auto 44px; }
+    .npp-eyebrow{ display:inline-block; color:var(--nq-green-deep); font-weight:700; letter-spacing:.5px; margin-bottom:8px; font-size:.9em; }
+    .npp-head h2{ font-size:clamp(26px,3.4vw,38px); }
+    .npp-head p{ color:var(--nq-muted); font-size:1.02em; margin:0; }
+    .npp-badge{ width:48px; height:48px; border-radius:12px; background:var(--nq-soft); display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+    .npp-badge svg{ width:24px; height:24px; color:var(--nq-green-deep); }
+    .npp-featurelist{
+      max-width:860px; margin:0 auto;
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:40px;
+      background:var(--nq-white); border:1px solid var(--nq-line); border-radius:20px;
+      padding:10px 32px; box-shadow:0 10px 30px rgba(29,52,79,.06);
+    }
+    .npp-featurelist li{
+      display:flex; align-items:center; gap:14px; padding:14px 0;
+      border-bottom:1px solid var(--nq-line); color:var(--nq-navy); font-weight:600; line-height:1.4;
+    }
+    .npp-featurelist li:nth-last-child(-n+2){ border-bottom:0; }
+    .npp-li-icon{ width:38px; height:38px; flex:0 0 auto; border-radius:10px; background:var(--nq-soft); display:flex; align-items:center; justify-content:center; }
+    .npp-li-icon svg{ width:20px; height:20px; color:var(--nq-green-deep); }
+    .npp-pricing{ background:linear-gradient(180deg,var(--nq-soft) 0%,var(--nq-white) 100%); scroll-margin-top:24px; }
+    .npp-toggle-wrap{ display:flex; flex-direction:column; align-items:center; gap:12px; margin-bottom:36px; }
+    .npp-toggle-box{ width:fit-content; max-width:100%; }
+    .npp-toggle{
+      display:flex; margin:0; padding:4px; min-width:0;
+      background:var(--nq-white); border:1px solid var(--nq-line); border-radius:999px;
+      box-shadow:0 6px 18px rgba(29,52,79,.08);
+    }
+    .npp-toggle input{ position:absolute; opacity:0; width:1px; height:1px; margin:0; pointer-events:none; }
+    .npp-toggle label{
+      flex:1 1 0; display:flex; align-items:center; justify-content:center;
+      min-width:120px; min-height:44px; padding:0 20px; border-radius:999px;
+      color:var(--nq-navy); font-weight:700; font-size:.95em; line-height:1.2; text-align:center; cursor:pointer;
+      transition:background .2s ease, color .2s ease;
+    }
+    .npp-toggle input:checked + label{ background:var(--nq-navy); color:#FFFFFF; }
+    .npp-toggle input:focus-visible + label{ box-shadow:0 0 0 3px #FFFFFF, 0 0 0 6px var(--nq-navy); }
+    .npp-save-hint{ display:flex; justify-content:center; width:calc(50% - 5px); margin:10px 5px 0 auto; white-space:nowrap; color:var(--nq-green-deep); font-weight:700; font-size:.9em; line-height:1.3; }
+    .npp-toggle-note{ margin:0; text-align:center; color:var(--nq-muted); font-size:.9em; max-width:620px; min-height:3.2em; }
+    .npp-js[data-billing="monthly"] .npp-note[data-period="yearly"],
+    .npp-js[data-billing="yearly"] .npp-note[data-period="monthly"]{ display:none; }
+    .npp-js .npp-pricebox{ display:grid; }
+    .npp-js .npp-price{ grid-area:1 / 1; visibility:hidden; opacity:0; transition:opacity .2s ease; }
+    .npp-js[data-billing="monthly"] .npp-price[data-period="monthly"],
+    .npp-js[data-billing="yearly"] .npp-price[data-period="yearly"]{ visibility:visible; opacity:1; }
+    .npp-price + .npp-price{ margin-top:14px; padding-top:14px; border-top:1px dashed var(--nq-line); }
+    .npp-js .npp-price + .npp-price{ margin:0; padding:0; border:0; }
+    .npp-plans{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; align-items:stretch; }
+    .npp-plan{
+      position:relative; display:flex; flex-direction:column; min-width:0;
+      background:var(--nq-white); border:1px solid var(--nq-line); border-radius:20px; padding:30px 24px 24px;
+      box-shadow:0 10px 30px rgba(29,52,79,.06);
+      transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      opacity:1; transform:none;
+    }
+    .npp-plan:hover{ transform:translateY(-4px); box-shadow:0 18px 40px rgba(29,52,79,.12); }
+    .npp-plan-featured{ border-color:var(--nq-green); box-shadow:0 0 0 1px var(--nq-green), 0 18px 44px rgba(29,52,79,.14); }
+    .npp-tag{
+      position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+      background:var(--nq-navy); color:#FFFFFF; font-weight:700; font-size:.82em; line-height:1.6;
+      padding:2px 16px; border-radius:999px; white-space:nowrap;
+    }
+    .npp-plan h3{ font-size:1.35em; margin-bottom:10px; }
+    .npp-branches{
+      display:inline-flex; align-items:center; gap:8px; align-self:flex-start;
+      background:var(--nq-soft); border-radius:999px; padding:3px 14px 3px 10px;
+      font-weight:700; font-size:.95em; color:var(--nq-navy); margin:0 0 14px;
+    }
+    .npp-branches svg{ width:18px; height:18px; color:var(--nq-green-deep); }
+    .npp-desc{ color:var(--nq-muted); font-size:.95em; line-height:1.6; min-height:3.2em; margin:0; }
+    .npp-pricebox{ margin:18px 0 16px; padding-top:18px; border-top:1px solid var(--nq-line); }
+    .npp-amount{ display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 6px; margin:0 0 4px; color:var(--nq-navy); }
+    .npp-cur{ font-size:1.4em; font-weight:700; }
+    .npp-num{ font-size:clamp(32px,3vw,40px); font-weight:800; line-height:1.15; letter-spacing:-.5px; }
+    .npp-per{ font-size:1em; color:var(--nq-muted); }
+    .npp-billing{ margin:0; color:var(--nq-muted); font-size:.9em; line-height:1.5; }
+    .npp-save{ display:inline-block; margin:10px 0 0; background:var(--nq-green-soft); color:#1D5C33; font-weight:700; font-size:.9em; line-height:1.5; padding:3px 12px; border-radius:999px; }
+    .npp-incl{ display:flex; align-items:flex-start; gap:10px; margin:0 0 22px; font-size:.95em; line-height:1.5; }
+    .npp-incl svg{ width:18px; height:18px; margin-top:3px; color:var(--nq-green-deep); }
+    .npp-btn, .npp-btn:visited{
+      display:flex; align-items:center; justify-content:center; gap:8px; margin-top:auto;
+      min-height:48px; padding:12px 20px; background:var(--nq-green); color:var(--nq-navy);
+      border:2px solid var(--nq-green); border-radius:12px; font-weight:700; font-size:1em; line-height:1.3; text-align:center; text-decoration:none;
+      transition:background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .npp-btn:hover{ background:var(--nq-navy); border-color:var(--nq-navy); color:#FFFFFF; }
+    .npp-plan-featured .npp-btn, .npp-plan-featured .npp-btn:visited{ background:var(--nq-navy); border-color:var(--nq-navy); color:#FFFFFF; }
+    .npp-plan-featured .npp-btn:hover{ background:var(--nq-green); border-color:var(--nq-green); color:var(--nq-navy); }
+    .npp-addon{
+      margin-top:44px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:20px; align-items:start;
+      background:var(--nq-white); border:1px solid var(--nq-line); border-radius:20px; padding:28px 30px;
+      box-shadow:0 10px 30px rgba(29,52,79,.06);
+    }
+    .npp-addon .npp-badge{ margin:0; }
+    .npp-addon h3{ font-size:1.2em; margin-bottom:8px; }
+    .npp-addon p{ color:var(--nq-muted); font-size:.97em; }
+    .npp-addon-prices{ display:flex; flex-wrap:wrap; gap:12px; margin:14px 0 14px; }
+    .npp-addon-price{ background:var(--nq-soft); border-radius:12px; padding:10px 16px; color:var(--nq-navy); font-weight:700; line-height:1.4; }
+    .npp-addon-price span{ display:block; font-weight:500; font-size:.88em; color:var(--nq-muted); }
+    .npp-addon a, .npp-addon a:visited{ color:var(--nq-green-deep); font-weight:700; text-decoration:underline; }
+    .npp-discounts{ max-width:900px; margin:48px auto 0; }
+    .npp-discounts h3{ text-align:center; font-size:clamp(22px,2.6vw,28px); margin-bottom:8px; }
+    .npp-disc-intro{ text-align:center; color:var(--nq-muted); max-width:640px; margin:0 auto 24px; font-size:.97em; }
+    .npp-table-card{ background:var(--nq-white); border:1px solid var(--nq-line); border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(29,52,79,.06); }
+    .npp-table{ width:100%; margin:0; border-collapse:collapse; border-spacing:0; table-layout:fixed; background:transparent; }
+    .npp-table th, .npp-table td{ padding:18px 12px; text-align:center; vertical-align:middle; line-height:1.35; background:transparent; border:0; border-bottom:1px solid var(--nq-line); border-right:1px solid var(--nq-line); color:var(--nq-navy); }
+    .npp-table th:last-child, .npp-table td:last-child{ border-right:0; }
+    .npp-table thead th{ background:var(--nq-navy); color:#FFFFFF; font-weight:700; font-size:.95em; border-bottom:0; border-right:1px solid rgba(255,255,255,.18); }
+    .npp-table thead th:last-child{ border-right:0; }
+    .npp-table tbody th{ width:26%; background:var(--nq-soft); font-weight:800; font-size:1.15em; }
+    .npp-table del.npp-was{ display:block; color:#D32F2F; font-weight:700; font-size:.95em; text-decoration:line-through; text-decoration-thickness:2px; }
+    .npp-table .npp-now{ display:block; font-weight:800; font-size:1.1em; color:var(--nq-navy); }
+    .npp-table-note{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 28px; padding:16px 22px; background:var(--nq-soft); color:var(--nq-muted); font-weight:600; font-size:.95em; line-height:1.5; }
+    .npp-note-prices{ display:flex; flex-wrap:wrap; gap:6px 24px; }
+    .npp-note-prices span{ white-space:nowrap; }
+    .npp-table-note del{ color:#D32F2F; font-weight:700; text-decoration:line-through; text-decoration-thickness:2px; }
+    .npp-table-note strong{ color:var(--nq-navy); font-weight:800; }
+    .npp-cta-band{ background:var(--nq-navy); border-radius:24px; padding:56px 32px; text-align:center; }
+    .npp-cta-band h2{ color:#FFFFFF; font-size:clamp(26px,3.4vw,36px); }
+    .npp-cta-band p{ color:#C9D3E0; max-width:520px; margin:0 auto 26px; }
+    .npp-cta-actions{ display:flex; flex-direction:column; align-items:center; gap:20px; }
+    .npp-cta-main, .npp-cta-main:visited{ display:inline-flex; align-items:center; gap:6px; color:var(--nq-green); font-weight:800; font-size:clamp(28px,6vw,44px); line-height:1.2; letter-spacing:-.5px; white-space:nowrap; text-decoration:none; }
+    .npp-cta-main:focus-visible, .npp-cta-ghost:focus-visible{ outline-color:#FFFFFF; }
+    .npp-cta-arrow{ display:inline-block; animation:nppBlink 1.6s ease-in-out infinite; }
+    @keyframes nppBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.15; } }
+    .npp-cta-ghost, .npp-cta-ghost:visited{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:10px 26px; border:2px solid #C9D3E0; border-radius:12px; color:#FFFFFF; font-weight:700; text-decoration:none; transition:background .2s ease, color .2s ease, border-color .2s ease; }
+    .npp-cta-ghost:hover{ background:#FFFFFF; border-color:#FFFFFF; color:var(--nq-navy); }
+    /* Pricing Animations */
+    .npp-anim .npp-plan{ opacity:0; transform:translate3d(var(--npp-x,0px),36px,0); transition:opacity .7s cubic-bezier(.22,.8,.3,1) var(--npp-delay,0ms), transform .7s cubic-bezier(.22,.8,.3,1) var(--npp-delay,0ms); will-change:transform,opacity; }
+    .npp-anim .npp-plan:nth-child(1){ --npp-x:-24px; }
+    .npp-anim .npp-plan:nth-child(2){ --npp-x:-8px; }
+    .npp-anim .npp-plan:nth-child(3){ --npp-x:8px; }
+    .npp-anim .npp-plan:nth-child(4){ --npp-x:24px; }
+    .npp-anim .npp-plan.npp-in{ opacity:1; transform:none; }
+    .npp-anim .npp-plan.npp-done{ will-change:auto; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    @media (min-width:1100px){ .npp-desc{ min-height:4.9em; } }
+    @media (max-width:1099px){ .npp-plans{ grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:28px; } }
+    @media (max-width:639px){
+      body{ font-size:16.5px; }
+      .npp-section{ padding:52px 0; }
+      .npp-section-tight{ padding:28px 0 52px; }
+      .nq-wrap{ padding:0 18px; }
+      .npp-featurelist{ grid-template-columns:minmax(0,1fr); padding:6px 20px; }
+      .npp-featurelist li:nth-last-child(2){ border-bottom:1px solid var(--nq-line); }
+      .npp-plans{ grid-template-columns:minmax(0,1fr); row-gap:28px; }
+      .npp-addon{ grid-template-columns:minmax(0,1fr); padding:24px 20px; }
+      .npp-discounts{ margin-top:36px; }
+      .npp-table th, .npp-table td{ padding:14px 6px; }
+      .npp-table thead th{ font-size:.82em; }
+      .npp-table tbody th{ font-size:1.05em; }
+      .npp-table-note{ padding:14px 16px; }
+      .npp-cta-band{ padding:44px 20px; }
+      .npp-toggle label{ padding:8px 16px; }
+      .npp-anim .npp-plan{ --npp-x:0px !important; transform:translate3d(0,28px,0); }
+      .npp-anim .npp-plan.npp-in{ transform:none; }
+    }
+    @media (max-width:420px){ .npp-toggle label{ padding:0 12px; min-width:112px; } }
+    /* ===== ABOUT ===== */
+    .nq-doc{ max-width:760px; margin:0 auto; }
+    .nq-doc p{ margin:0 0 16px; }
+    /* ===== FAQ ===== */
+    .nq-faq{ max-width:760px; margin:0 auto; }
+    details.nq-faq-item{ border-bottom:1px solid var(--nq-line); padding:6px 0; }
+    details.nq-faq-item summary{
+      list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+      gap:16px; padding:16px 4px; font-weight:700; color:var(--nq-navy); font-size:1.05em;
+    }
+    details.nq-faq-item summary::-webkit-details-marker{ display:none; }
+    details.nq-faq-item svg.nq-chev{ color:var(--nq-green); flex:0 0 auto; transition:transform .2s ease; }
+    details.nq-faq-item[open] svg.nq-chev{ transform:rotate(180deg); }
+    details.nq-faq-item .nq-faq-a{ padding:0 4px 18px; color:var(--nq-text); }
+    /* ===== CONTACT ===== */
+    .nq-contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+    .nq-contact-item{ display:flex; gap:16px; align-items:flex-start; margin-bottom:26px; }
+    .nq-contact-item .nq-icon-badge{ margin-bottom:0; flex:0 0 auto; }
+    .nq-contact-item h4{ margin:0 0 4px; color:var(--nq-navy); font-size:1em; }
+    .nq-contact-item p{ margin:0; }
+    .nq-msg-box{ background:var(--nq-soft); border-radius:18px; padding:32px; }
+    .nq-field{ margin-bottom:16px; }
+    .nq-field label{ display:block; font-weight:700; color:var(--nq-navy); margin-bottom:6px; font-size:0.92em; }
+    .nq-field input, .nq-field textarea{
+      width:100%; border:1px solid var(--nq-line); border-radius:10px; padding:12px 14px;
+      font-family:inherit; font-size:1em; background:#fff;
+    }
+    .nq-field textarea{ min-height:120px; resize:vertical; }
+    .nq-btn{
+      display:inline-flex; align-items:center; gap:8px; background:var(--nq-green); color:var(--nq-white) !important;
+      font-weight:700; padding:14px 30px; border-radius:10px; font-size:1em; border:0; cursor:pointer;
+      transition:background .2s ease, transform .2s ease;
+    }
+    .nq-btn:hover{ background:#3da85e; transform:translateY(-2px); }
+    /* ===== FINAL CTA BAND ===== */
+    .nq-cta-band{ background:var(--nq-navy); border-radius:24px; padding:56px 32px; text-align:center; }
+    .nq-cta-band h2{ color:#fff; }
+    .nq-cta-band .nq-cta{ font-size:clamp(24px,6vw,40px); }
+    .nq-cta-band p{ color:#C9D3E0; max-width:520px; margin:0 auto 28px; }
+    /* ===== FOOTER ===== */
+    .nq-footer{ background:var(--nq-navy); color:#C9D3E0; padding:28px 0 16px; margin-top:auto; }
+    .nq-footer-grid{ display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:24px; margin-bottom:20px; }
+    .nq-footer-brand{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+    .nq-footer-logo{ height:44px; width:auto; max-width:210px; object-fit:contain; display:block; }
+    .nq-footer-desc{ font-size:.76em; line-height:1.45; max-width:280px; margin:0; }
+    .nq-footer-title{ color:#fff; font-weight:700; font-size:.76em; line-height:1.35; margin:0 0 8px; }
+    .nq-footer-links{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:4px; }
+    .nq-footer-links li{ line-height:1.35; }
+    .nq-footer-links a{ color:#C9D3E0; font-size:.76em; line-height:1.35; transition:color .2s ease; }
+    .nq-footer-links a:hover{ color:var(--nq-green); }
+    .nq-footer-bottom{ border-top:1px solid rgba(255,255,255,.1); padding-top:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 16px; font-size:.72em; line-height:1.4; }
+    .nq-footer-bottom p{ margin:0; }
+    .nq-footer-social{ display:flex; gap:10px; }
+    .nq-footer-social a{ display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.1); color:#fff; transition:background .2s ease, transform .2s ease; }
+    .nq-footer-social a:hover{ background:var(--nq-green); transform:translateY(-2px); }
+    .nq-footer-social svg{ width:16px; height:16px; }
+    @media (max-width:860px){
+      .nq-grid{ grid-template-columns:repeat(2,1fr); }
+      .nq-contact-grid{ grid-template-columns:1fr; }
+      .nq-footer-grid{ grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:560px){
+      body{ font-size:16.5px; }
+      .nq-grid{ grid-template-columns:1fr; }
+      section{ padding:52px 0; }
+      .nq-cta{ letter-spacing:-1px; }
+      .nq-footer-grid{ grid-template-columns:1fr; gap:24px; }
+      .nq-footer-bottom{ flex-direction:column; text-align:center; }
+    }
+    /* Language specific */
+    html[lang="bn"] body{ font-family:'Hind Siliguri','Sora',system-ui,sans-serif; }
+    html[lang="bn"] .nq-brand{ font-family:'Hind Siliguri',sans-serif; }
+    html[lang="bn"] .nap-brand{ font-family:'Hind Siliguri',sans-serif; }
+    html[lang="bn"] .npp-brand{ font-family:'Hind Siliguri',sans-serif; }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="nq-header" role="banner">
+    <div class="nq-wrap nq-header-inner">
+      <a href="#" class="nq-logo" aria-label="Niqesh Home">
+        <img id="header-logo" class="nq-logo-img" src="images/logo-en.png" width="1167" height="400" alt="" aria-hidden="true">
+      </a>
+      <nav class="nq-nav" aria-label="Main navigation">
+        <a href="#features" class="nq-nav-link"><i data-lucide="layout-grid" aria-hidden="true"></i><span data-i18n="nav.features">Features</span></a>
+        <a href="#apps" class="nq-nav-link"><i data-lucide="smartphone" aria-hidden="true"></i><span data-i18n="nav.apps">Apps</span></a>
+        <a href="#pricing" class="nq-nav-link"><i data-lucide="tag" aria-hidden="true"></i><span data-i18n="nav.pricing">Pricing</span></a>
+        <a href="#about" class="nq-nav-link"><i data-lucide="info" aria-hidden="true"></i><span data-i18n="nav.about">About</span></a>
+        <a href="#faq" class="nq-nav-link"><i data-lucide="help-circle" aria-hidden="true"></i><span data-i18n="nav.faq">FAQ</span></a>
+        <a href="#contact" class="nq-nav-link"><i data-lucide="mail" aria-hidden="true"></i><span data-i18n="nav.contact">Contact</span></a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button id="lang-toggle" class="nq-lang-btn" aria-label="Switch language" type="button">
+          <i data-lucide="globe" aria-hidden="true"></i>
+          <span id="lang-text">Bn</span>
+        </button>
+        <a id="whatsapp-cta" href="https://wa.me/8801711751614" target="_blank" rel="noopener noreferrer" class="nq-whatsapp-btn" aria-label="Contact us on WhatsApp">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span data-i18n="header.whatsapp">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===== HERO ===== -->
+    <section class="nq-hero" aria-labelledby="hero-title">
+      <div class="nq-wrap">
+        <div class="nq-ticker">
+          <span class="nq-ticker-text" id="nq-ticker-text" aria-live="polite"></span>
+        </div>
+        <h1 id="hero-title" data-i18n="hero.title">All your business accounts, in one app</h1>
+        <p data-i18n="hero.subtitle">Sales, dues, expenses and stock. Manage it all with ease, every day.</p>
+        <a href="#contact" class="nq-cta" data-i18n="hero.cta">Contact Us <span class="nq-cta-arrow" aria-hidden="true">»</span></a>
+        <p class="nq-cta-sub" data-i18n="hero.cta_sub">Get in touch via WhatsApp and start managing your business better today.</p>
+      </div>
+    </section>
+
+    <!-- ===== VIDEO ===== -->
+    <section class="nq-tight" aria-labelledby="video-title">
+      <div class="nq-wrap">
+        <div class="nq-section-title">
+          <span class="nq-eyebrow" data-i18n="video.eyebrow">Overview</span>
+          <h2 id="video-title" data-i18n="video.title">See Niqesh in action</h2>
+        </div>
+        <div class="nq-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/bBew96tZy_U" title="Niqesh RMS introduction" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section id="features" aria-labelledby="features-title">
+      <div class="nq-wrap">
+        <div class="nq-section-title">
+          <span class="nq-eyebrow" data-i18n="features.eyebrow">Features</span>
+          <h2 id="features-title" data-i18n="features.title">Everything you need to run your business</h2>
+        </div>
+        <div class="nq-grid" id="features-grid">
+          <!-- Features populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== APPS ===== -->
+    <section id="apps" class="nap-section" aria-labelledby="apps-title">
+      <div class="nap-hero">
+        <div class="nq-wrap">
+          <div class="nap-head">
+            <span class="nap-eyebrow" data-i18n="apps.eyebrow">Our Software</span>
+            <h1 id="apps-title" data-i18n="apps.title">Software Built Around Your Business</h1>
+            <p class="nap-intro" data-i18n="apps.subtitle">Our apps are exclusively designed to serve the exact needs of your business type.</p>
+          </div>
+          <div class="nap-buttons">
+            <button type="button" class="nap-btn nap-store" aria-expanded="false" aria-controls="nap-detail-store" aria-label="Niqesh Store RMS">
+              <span class="nap-icon">
+                <svg class="nap-svg" xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/>
+                  <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/>
+                  <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/>
+                </svg>
+              </span>
+              <span class="nap-name"><span class="nap-name-in" data-i18n="apps.store.name">Niqesh Store RMS</span></span>
+            </button>
+            <button type="button" class="nap-btn nap-dine" aria-expanded="false" aria-controls="nap-detail-dine" aria-label="Niqesh Restaurant RMS">
+              <span class="nap-icon">
+                <svg class="nap-svg" xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+                  <path d="M7 2v20"/>
+                  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+                </svg>
+              </span>
+              <span class="nap-name"><span class="nap-name-in" data-i18n="apps.dine.name">Niqesh Restaurant RMS</span></span>
+            </button>
+          </div>
+          <div class="nap-details">
+            <div class="nap-detail nap-detail-store" id="nap-detail-store" role="region" aria-label="Niqesh Store RMS" hidden>
+              <h2 data-i18n="apps.store.name">Niqesh Store RMS</h2>
+              <p data-i18n="apps.store.desc">Made for shops and retail businesses. Record daily sales, customer dues and expenses, keep exact stock counts, and manage staff and multiple branches, with daily to yearly reports, all in one place.</p>
+            </div>
+            <div class="nap-detail nap-detail-dine" id="nap-detail-dine" role="region" aria-label="Niqesh Restaurant RMS" hidden>
+              <h2 data-i18n="apps.dine.name">Niqesh Restaurant RMS</h2>
+              <p data-i18n="apps.dine.desc">Made for restaurants and cafés. Record orders, bookings and advance payments, track sales, dues and expenses, manage stock and staff, and view clear daily to yearly reports, all in one place.</p>
+            </div>
+          </div>
+          <div class="nap-more">
+            <div class="nap-more-item">
+              <span class="nap-badge">
+                <svg class="nap-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/>
+                  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/>
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/>
+                </svg>
+              </span>
+              <div>
+                <h2 data-i18n="apps.more.try.title">Try before you subscribe</h2>
+                <p data-i18n="apps.more.try.desc">Sign up and use the full demo before subscribing to the service.</p>
+              </div>
+            </div>
+            <div class="nap-more-item">
+              <span class="nap-badge">
+                <svg class="nap-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/>
+                  <rect x="14" y="2" width="8" height="8" rx="1"/>
+                </svg>
+              </span>
+              <div>
+                <h2 data-i18n="apps.more.coming.title">More software is coming</h2>
+                <p data-i18n="apps.more.coming.desc">More apps for other business sectors are on the way.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section id="pricing" class="npp-pricing" aria-labelledby="pricing-title">
+      <div class="nq-wrap">
+        <div class="npp-head">
+          <span class="npp-eyebrow" data-i18n="pricing.eyebrow">Pricing</span>
+          <h2 id="pricing-title" data-i18n="pricing.title">Simple, Transparent Pricing</h2>
+          <p data-i18n="pricing.subtitle">All core features included. Choose the plan that fits the number of branches you operate.</p>
+        </div>
+
+        <div class="npp-toggle-wrap">
+          <div class="npp-toggle-box">
+            <fieldset class="npp-toggle">
+              <legend class="nq-sr" data-i18n="pricing.billing_period">Billing period</legend>
+              <input type="radio" name="npp-billing" id="npp-bill-monthly" value="monthly" checked>
+              <label for="npp-bill-monthly" data-i18n="pricing.monthly">Monthly</label>
+              <input type="radio" name="npp-billing" id="npp-bill-yearly" value="yearly">
+              <label for="npp-bill-yearly" data-i18n="pricing.yearly">Yearly</label>
+            </fieldset>
+            <p class="npp-save-hint" data-i18n="pricing.save_hint">Save 2 months!</p>
+          </div>
+          <p class="npp-toggle-note">
+            <span class="npp-note" data-period="monthly" data-i18n="pricing.note_monthly">Monthly plans are billed every month.</span>
+            <span class="npp-note" data-period="yearly" data-i18n="pricing.note_yearly">Yearly plans are billed once upfront, equal to 10 months at the monthly rate, so you save two months of subscription fees.</span>
+          </p>
+        </div>
+
+        <div class="npp-plans" id="pricing-plans">
+          <!-- Plans populated by JS -->
+        </div>
+
+        <div class="npp-addon">
+          <div class="npp-badge"><i data-lucide="network" aria-hidden="true"></i></div>
+          <div>
+            <h3 data-i18n="pricing.addon.title">Need More Branches?</h3>
+            <p data-i18n="pricing.addon.desc">Additional branches are charged only when you need more branches than your selected plan includes. The standard plans include 1, 3, 7, and 10 branches.</p>
+            <div class="npp-addon-prices">
+              <div class="npp-addon-price">৳400<span data-i18n="pricing.addon.monthly">per additional branch, per month</span></div>
+              <div class="npp-addon-price">৳4,000<span data-i18n="pricing.addon.yearly">per additional branch, per year (annual plans)</span></div>
+            </div>
+            <p data-i18n="pricing.addon.more">Need more than 10 branches? <a href="mailto:sales@niqesh.com?subject=Quotation%20for%20more%20than%2010%20branches">Contact us for a quotation</a>.</p>
+          </div>
+        </div>
+
+        <div class="npp-discounts" aria-labelledby="discounts-title">
+          <h3 id="discounts-title" data-i18n="pricing.discounts.title">How Discounts Work For You</h3>
+          <p class="npp-disc-intro" data-i18n="pricing.discounts.intro">We offer discounts to make maintenance and expenses convenient for you.</p>
+          <div class="npp-table-card">
+            <table class="npp-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="pricing.discounts.cols.branches">No. of Branches</th>
+                  <th scope="col" data-i18n="pricing.discounts.cols.monthly">Monthly Charge</th>
+                  <th scope="col" data-i18n="pricing.discounts.cols.yearly">Yearly Charge</th>
+                </tr>
+              </thead>
+              <tbody id="discounts-table-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+            <div class="npp-table-note">
+              <span data-i18n="pricing.discounts.note">Note: Charge of additional branch on standard plans:</span>
+              <span class="npp-note-prices">
+                <span><del><span class="nq-sr">Original: </span>৳500</del> <strong><span class="nq-sr">Discounted: </span>৳400</strong> <span data-i18n="pricing.discounts.per_month">per month</span></span>
+                <span><del><span class="nq-sr">Original: </span>৳6,000</del> <strong><span class="nq-sr">Discounted: </span>৳4,000</strong> <span data-i18n="pricing.discounts.per_year">per year</span></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRICING BOTTOM CTA ===== -->
+    <section class="npp-section-tight" aria-labelledby="pricing-cta-title">
+      <div class="nq-wrap">
+        <div class="npp-cta-band">
+          <h2 id="pricing-cta-title" data-i18n="pricing.cta.title">Ready to Simplify Your Business Operations?</h2>
+          <p data-i18n="pricing.cta.subtitle">Manage your sales, inventory, and branches more efficiently with Niqesh.</p>
+          <div class="npp-cta-actions">
+            <a href="https://go.niqesh.com" class="npp-cta-main" target="_blank" rel="noopener noreferrer" data-i18n="pricing.cta.get_started">Get Started<span class="npp-cta-arrow" aria-hidden="true">»</span></a>
+            <a href="mailto:sales@niqesh.com" class="npp-cta-ghost" data-i18n="pricing.cta.contact">Contact Our Team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="nq-tight" aria-labelledby="about-title">
+      <div class="nq-wrap">
+        <div class="nq-section-title">
+          <span class="nq-eyebrow" data-i18n="about.eyebrow">About Us</span>
+          <h2 id="about-title" data-i18n="about.title">About Niqesh</h2>
+        </div>
+        <div class="nq-doc" id="about-content">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="nq-wrap">
+        <div class="nq-section-title">
+          <span class="nq-eyebrow" data-i18n="faq.eyebrow">Questions &amp; Answers</span>
+          <h2 id="faq-title" data-i18n="faq.title">Frequently Asked Questions</h2>
+        </div>
+        <div class="nq-faq" id="faq-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="nq-wrap">
+        <div class="nq-section-title">
+          <span class="nq-eyebrow" data-i18n="contact.eyebrow">Support</span>
+          <h2 id="contact-title" data-i18n="contact.title">Contact Us</h2>
+        </div>
+        <div class="nq-contact-grid">
+          <div>
+            <div class="nq-contact-item">
+              <div class="nq-icon-badge"><i data-lucide="phone" aria-hidden="true"></i></div>
+              <div>
+                <h4 data-i18n="contact.phone_label">Phone</h4>
+                <p><a href="tel:+8801711751614" data-i18n="contact.phone">+8801711751614</a></p>
+              </div>
+            </div>
+            <div class="nq-contact-item">
+              <div class="nq-icon-badge"><i data-lucide="mail" aria-hidden="true"></i></div>
+              <div>
+                <h4 data-i18n="contact.email_label">Email</h4>
+                <p><a href="mailto:sales@niqesh.com" data-i18n="contact.email">sales@niqesh.com</a></p>
+              </div>
+            </div>
+            <div class="nq-contact-item">
+              <div class="nq-icon-badge"><i data-lucide="map-pin" aria-hidden="true"></i></div>
+              <div>
+                <h4 data-i18n="contact.address_label">Address</h4>
+                <p data-i18n="contact.address">House 08, Road 10, Sector 12, Uttara, Dhaka-1230</p>
+              </div>
+            </div>
+          </div>
+          <div class="nq-msg-box">
+            <form id="contact-form" action="https://formspree.io/f/xaybzwvw" method="POST">
+              <div class="nq-field">
+                <label for="nq-name" data-i18n="contact.name_label">Name</label>
+                <input id="nq-name" name="name" type="text" placeholder="" required>
+              </div>
+              <div class="nq-field">
+                <label for="nq-email" data-i18n="contact.email_label">Email</label>
+                <input id="nq-email" name="email" type="email" placeholder="" required>
+              </div>
+              <div class="nq-field">
+                <label for="nq-msg" data-i18n="contact.message_label">Message</label>
+                <textarea id="nq-msg" name="message" placeholder="" rows="5" required></textarea>
+              </div>
+              <button type="submit" class="nq-btn"><i data-lucide="send" aria-hidden="true"></i><span data-i18n="contact.send">Send</span></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="nq-tight" aria-labelledby="final-cta-title">
+      <div class="nq-wrap">
+        <div class="nq-cta-band">
+          <h2 id="final-cta-title" data-i18n="final_cta.title">Start today with Niqesh</h2>
+          <p data-i18n="final_cta.subtitle">Keep your business accounts with ease and accuracy, every day.</p>
+          <a href="https://wa.me/8801711751614" target="_blank" rel="noopener noreferrer" class="nq-cta" data-i18n="final_cta.cta">Contact Us <span class="nq-cta-arrow" aria-hidden="true">»</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="nq-footer" role="contentinfo">
+    <div class="nq-wrap">
+      <div class="nq-footer-grid">
+        <div>
+          <div class="nq-footer-brand">
+            <img id="footer-logo" class="nq-footer-logo" src="images/logo-en.png" width="1167" height="400" alt="" aria-hidden="true">
+          </div>
+          <p class="nq-footer-desc" id="footer-desc" data-i18n="footer.desc">Simple, powerful apps to manage your business accounts. Built for stores and restaurants in Bangladesh.</p>
+        </div>
+        <nav aria-label="Product links">
+          <h3 class="nq-footer-title" data-i18n="footer.product">Product</h3>
+          <ul class="nq-footer-links">
+            <li><a href="https://store.niqesh.com" target="_blank" rel="noopener noreferrer" data-i18n="footer.store">Niqesh Store RMS</a></li>
+            <li><a href="https://dine.niqesh.com" target="_blank" rel="noopener noreferrer" data-i18n="footer.dine">Niqesh Restaurant RMS</a></li>
+            <li><a href="#pricing" data-i18n="footer.pricing">Pricing</a></li>
+            <li><a href="#features" data-i18n="footer.features">Features</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company links">
+          <h3 class="nq-footer-title" data-i18n="footer.company">Company</h3>
+          <ul class="nq-footer-links">
+            <li><a href="#about" data-i18n="footer.about">About Us</a></li>
+            <li><a href="#contact" data-i18n="footer.contact">Contact</a></li>
+            <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
+            <li><a href="#" data-i18n="footer.terms">Terms of Service</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Support links">
+          <h3 class="nq-footer-title" data-i18n="footer.support">Support</h3>
+          <ul class="nq-footer-links">
+            <li><a href="#faq" data-i18n="footer.faq">FAQ</a></li>
+            <li><a href="mailto:sales@niqesh.com" data-i18n="footer.email_support">Email Support</a></li>
+            <li><a href="https://wa.me/8801711751614" target="_blank" rel="noopener noreferrer" data-i18n="footer.whatsapp">WhatsApp</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="nq-footer-bottom">
+        <p id="footer-copyright" data-i18n="footer.copyright">&copy; 2025 Niqesh. All rights reserved.</p>
+        <div class="nq-footer-social">
+          <a href="https://wa.me/8801711751614" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i data-lucide="message-circle" aria-hidden="true"></i></a>
+          <a href="mailto:sales@niqesh.com" aria-label="Email"><i data-lucide="mail" aria-hidden="true"></i></a>
+          <a href="tel:+8801711751614" aria-label="Phone"><i data-lucide="phone" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script>
+    /* ===== TRANSLATIONS ===== */
+    const I18N = {
+      en: {
+        // Header
+        "nav.features": "Features",
+        "nav.apps": "Apps",
+        "nav.pricing": "Pricing",
+        "nav.about": "About",
+        "nav.faq": "FAQ",
+        "nav.contact": "Contact",
+        "header.whatsapp": "WhatsApp",
+        // Hero
+        "hero.title": "All your business accounts, in one app",
+        "hero.subtitle": "Sales, dues, expenses and stock. Manage it all with ease, every day.",
+        "hero.cta": "Contact Us",
+        "hero.cta_sub": "Get in touch via WhatsApp and start managing your business better today.",
+        // Video
+        "video.eyebrow": "Overview",
+        "video.title": "See Niqesh in action",
+        // Features
+        "features.eyebrow": "Features",
+        "features.title": "Everything you need to run your business",
+        // Apps
+        "apps.eyebrow": "Our Software",
+        "apps.title": "Software Built Around Your Business",
+        "apps.subtitle": "Our apps are exclusively designed to serve the exact needs of your business type.",
+        "apps.store.name": "Niqesh Store RMS",
+        "apps.store.desc": "Made for shops and retail businesses. Record daily sales, customer dues and expenses, keep exact stock counts, and manage staff and multiple branches, with daily to yearly reports, all in one place.",
+        "apps.dine.name": "Niqesh Restaurant RMS",
+        "apps.dine.desc": "Made for restaurants and cafés. Record orders, bookings and advance payments, track sales, dues and expenses, manage stock and staff, and view clear daily to yearly reports, all in one place.",
+        "apps.more.try.title": "Try before you subscribe",
+        "apps.more.try.desc": "Sign up and use the full demo before subscribing to the service.",
+        "apps.more.coming.title": "More software is coming",
+        "apps.more.coming.desc": "More apps for other business sectors are on the way.",
+        // Pricing
+        "pricing.eyebrow": "Pricing",
+        "pricing.title": "Simple, Transparent Pricing",
+        "pricing.subtitle": "All core features included. Choose the plan that fits the number of branches you operate.",
+        "pricing.billing_period": "Billing period",
+        "pricing.monthly": "Monthly",
+        "pricing.yearly": "Yearly",
+        "pricing.save_hint": "Save 2 months!",
+        "pricing.note_monthly": "Monthly plans are billed every month.",
+        "pricing.note_yearly": "Yearly plans are billed once upfront, equal to 10 months at the monthly rate, so you save two months of subscription fees.",
+        "pricing.addon.title": "Need More Branches?",
+        "pricing.addon.desc": "Additional branches are charged only when you need more branches than your selected plan includes. The standard plans include 1, 3, 7, and 10 branches.",
+        "pricing.addon.monthly": "per additional branch, per month",
+        "pricing.addon.yearly": "per additional branch, per year (annual plans)",
+        "pricing.addon.more": "Need more than 10 branches? Contact us for a quotation.",
+        "pricing.discounts.title": "How Discounts Work For You",
+        "pricing.discounts.intro": "We offer discounts to make maintenance and expenses convenient for you.",
+        "pricing.discounts.cols.branches": "No. of Branches",
+        "pricing.discounts.cols.monthly": "Monthly Charge",
+        "pricing.discounts.cols.yearly": "Yearly Charge",
+        "pricing.discounts.note": "Note: Charge of additional branch on standard plans:",
+        "pricing.discounts.per_month": "per month",
+        "pricing.discounts.per_year": "per year",
+        "pricing.cta.title": "Ready to Simplify Your Business Operations?",
+        "pricing.cta.subtitle": "Manage your sales, inventory, and branches more efficiently with Niqesh.",
+        "pricing.cta.get_started": "Get Started",
+        "pricing.cta.contact": "Contact Our Team",
+        // About
+        "about.eyebrow": "About Us",
+        "about.title": "About Niqesh",
+        // FAQ
+        "faq.eyebrow": "Questions &amp; Answers",
+        "faq.title": "Frequently Asked Questions",
+        // Contact
+        "contact.eyebrow": "Support",
+        "contact.title": "Contact Us",
+        "contact.phone_label": "Phone",
+        "contact.phone": "+8801711751614",
+        "contact.email_label": "Email",
+        "contact.email": "sales@niqesh.com",
+        "contact.address_label": "Address",
+        "contact.address": "House 08, Road 10, Sector 12, Uttara, Dhaka-1230",
+        "contact.name_label": "Name",
+        "contact.email_label": "Email",
+        "contact.message_label": "Message",
+        "contact.send": "Send",
+        // Final CTA
+        "final_cta.title": "Start today with Niqesh",
+        "final_cta.subtitle": "Keep your business accounts with ease and accuracy, every day.",
+        "final_cta.cta": "Contact Us",
+        // Footer
+        "footer.desc": "Simple, powerful apps to manage your business accounts. Built for stores and restaurants in Bangladesh.",
+        "footer.product": "Product",
+        "footer.store": "Niqesh Store RMS",
+        "footer.dine": "Niqesh Restaurant RMS",
+        "footer.pricing": "Pricing",
+        "footer.features": "Features",
+        "footer.company": "Company",
+        "footer.about": "About Us",
+        "footer.contact": "Contact",
+        "footer.privacy": "Privacy Policy",
+        "footer.terms": "Terms of Service",
+        "footer.support": "Support",
+        "footer.faq": "FAQ",
+        "footer.email_support": "Email Support",
+        "footer.whatsapp": "WhatsApp",
+        "footer.copyright": "&copy; 2025 Niqesh. All rights reserved.",
+        // Features list
+        "features.list": [
+          {icon:"shopping-cart", title:"Record Sales Sessions", desc:"Log every sale with ease and keep session-based accounts."},
+          {icon:"calendar-check", title:"Record Pre-orders & Bookings", desc:"Keep advance orders and bookings organized so no order slips through."},
+          {icon:"wallet", title:"Record Dues & Collections", desc:"Track customer dues and collections accurately."},
+          {icon:"receipt", title:"Record Expenses", desc:"Record your business expenses daily, all in one place."},
+          {icon:"package", title:"Inventory Management", desc:"Always know your exact product stock."},
+          {icon:"users", title:"User Management", desc:"Add managers and salespersons, assign them to branches, and oversee their work with ease."},
+          {icon:"clipboard-clock", title:"Booking Management", desc:"Manage booking follow-ups and advance payments with ease."},
+          {icon:"user-cog", title:"Account Management", desc:"Edit and revise your business app account yourself."},
+          {icon:"store", title:"Branch Management", desc:"View the accounts and activities of multiple branches from one place."},
+          {icon:"arrow-left-right", title:"Transfer Management", desc:"Keep track of product transfers between branches."},
+          {icon:"bell-ring", title:"Notify", desc:"Communicate with management and employees right within your organization."},
+          {icon:"bar-chart-3", title:"Daily, Weekly, Monthly & Yearly Reports", desc:"Your business's daily, weekly, monthly and yearly reports, always within reach."}
+        ],
+        // Pricing plans
+        "pricing.plans": [
+          {id:"starter", name:"Starter", branches:"1 Branch", desc:"For single-outlet businesses.", monthly:1500, yearly:15000, save:3000, featured:false},
+          {id:"growth", name:"Growth", branches:"3 Branches", desc:"For small businesses operating multiple locations.", monthly:2500, yearly:25000, save:5000, featured:false},
+          {id:"professional", name:"Professional", branches:"7 Branches", desc:"For growing retail chains.", monthly:4000, yearly:40000, save:8000, featured:true},
+          {id:"enterprise", name:"Enterprise", branches:"10 Branches", desc:"For businesses managing up to 10 branches.", monthly:5000, yearly:50000, save:10000, featured:false}
+        ],
+        // Discounts table
+        "pricing.discounts.rows": [
+          {branches:"1", monthly:"৳1,500", yearly_orig:"৳18,000", yearly_disc:"৳15,000"},
+          {branches:"3", monthly:"৳2,500", yearly_orig:"৳30,000", yearly_disc:"৳25,000"},
+          {branches:"7", monthly_orig:"৳4,500", monthly_disc:"৳4,000", yearly_orig:"৳54,000", yearly_disc:"৳40,000"},
+          {branches:"10", monthly_orig:"৳6,000", monthly_disc:"৳5,000", yearly_orig:"৳72,000", yearly_disc:"৳50,000"}
+        ],
+        // FAQ
+        "faq.list": [
+          {q:"How do I start using the Niqesh app?", a:"Visit go.niqesh.com and add the app to your phone's home screen, and you can start using it right away."},
+          {q:"Is Niqesh available on the Play Store or App Store?", a:"No, Niqesh is a web app. You can use it directly from go.niqesh.com, with no separate installation needed."},
+          {q:"Which devices does Niqesh run on?", a:"All of them. Niqesh runs reliably on PCs, phones and tablets, across Windows, Android and iOS."},
+          {q:"Does Niqesh work without internet?", a:"Yes, it does. However, we recommend syncing once every 72 hours."},
+          {q:"Can multiple users use it at the same time?", a:"Yes, you can add multiple users and manage their activities together."},
+          {q:"Will my business data be safe?", a:"Yes, all your business data is stored securely."},
+          {q:"What is the subscription fee?", a:"For subscription details, see the Pricing section above or contact us."}
+        ],
+        // About
+        "about.content": "Niqesh is an initiative that aims to bring simple and effective app solutions to the market in three areas: accounting, productivity and management. With our first products, Niqesh Store RMS and Niqesh Restaurant RMS, we are making daily accounting easier for small and medium businesses. We plan to bring more products in the future."
+      },
+      bn: {
+        // Header
+        "nav.features": "ফিচারগুলো",
+        "nav.apps": "অ্যাপস",
+        "nav.pricing": "প্রাইসিং",
+        "nav.about": "আমরা",
+        "nav.faq": "প্রশ্নোত্তর",
+        "nav.contact": "যোগাযোগ",
+        "header.whatsapp": "ওয়াটসঅ্যাপ",
+        // Hero
+        "hero.title": "আপনার ব্যবসার সব হিসাব, একটি অ্যাপে",
+        "hero.subtitle": "বিক্রয়, বাকি, খরচ ও স্টক, সব সামলান সহজে, প্রতিদিন।",
+        "hero.cta": "যোগাযোগ করুন",
+        "hero.cta_sub": "ওয়াটসঅ্যাপের মাধ্যমে যোগাযোগ করুন এবং আজ থেকে বুদ্ধিমানের মত ব্যবসা পরিচালনা শুরু করুন।",
+        // Video
+        "video.eyebrow": "পরিচিতি",
+        "video.title": "নিনেশকে ক্রিয়ায় দেখুন",
+        // Features
+        "features.eyebrow": "ফিচারগুলো",
+        "features.title": "ব্যবসা চালাতে যা যা দরকার, সবই একসাথে",
+        // Apps
+        "apps.eyebrow": "আমাদের সফটওয়্যার",
+        "apps.title": "আপনার ব্যবসার ধরন অনুযায়ী তৈরি সফটওয়্যার",
+        "apps.subtitle": "আমাদের অ্যাপগুলো একান্তভাবে আপনার ব্যবসার ধরন অনুযায়ী, ঠিক আপনার প্রয়োজন মেটানোর জন্য তৈরি।",
+        "apps.store.name": "নিকেশ স্টোর RMS",
+        "apps.store.desc": "দোকান ও রিটেইল ব্যবসার জন্য তৈরি। প্রতিদিনের বিক্রয়, বাকি ও খরচ রেকর্ড করুন, সঠিক স্টক জানুন, কর্মী ও একাধিক ব্রাঞ্চ সামলান, দৈনিক থেকে বার্ষিক রিপোর্টসহ, সব এক জায়গায়।",
+        "apps.dine.name": "নিকেশ রেস্টুরেন্ট RMS",
+        "apps.dine.desc": "রেস্টুরেন্ট ও ক্যাফের জন্য তৈরি। অর্ডার, বুকিং ও অগ্রিম পেমেন্ট রেকর্ড করুন, বিক্রয়, বাকি ও খরচের হিসাব রাখুন, স্টক ও কর্মী সামলান, দৈনিক থেকে বার্ষিক রিপোর্টসহ, সব এক জায়গায়।",
+        "apps.more.try.title": "সাবস্ক্রাইব করার আগে নিজেই দেখে নিন",
+        "apps.more.try.desc": "সাবস্ক্রিপশন নেওয়ার আগে নির্দ্বিধায় সাইন আপ করে ডেমোটি পূর্ণ সক্ষমতায় ব্যবহার করে দেখুন।",
+        "apps.more.coming.title": "আরও সফটওয়্যার আসছে",
+        "apps.more.coming.desc": "অন্যান্য ব্যবসা খাতের জন্য বিশেষভাবে তৈরি আরও সফটওয়্যার শিগগিরই আসছে।",
+        // Pricing
+        "pricing.eyebrow": "প্রাইসিং",
+        "pricing.title": "সহজ ও স্বচ্ছ প্রাইসিং",
+        "pricing.subtitle": "সব মূল ফিচার সব প্ল্যানেই আছে। আপনার ব্রাঞ্চের সংখ্যা অনুযায়ী উপযুক্ত প্ল্যানটি বেছে নিন।",
+        "pricing.billing_period": "বিলিং সময়কাল",
+        "pricing.monthly": "মাসিক",
+        "pricing.yearly": "বার্ষিক",
+        "pricing.save_hint": "২ মাস সাশ্রয়!",
+        "pricing.note_monthly": "মাসিক প্ল্যানে ফি পে করুন প্রতি মাসে।",
+        "pricing.note_yearly": "বার্ষিক প্ল্যানে পুরো বছরে ফি পে করুন মাত্র একবার, যা মাসিক হারে মাত্র ১০ মাসের সমান। ফলে সাশ্রয় হবে দুই মাসের সাবস্ক্রিপশন ফি।",
+        "pricing.addon.title": "আরও ব্রাঞ্চ লাগবে?",
+        "pricing.addon.desc": "আপনার নির্বাচিত প্ল্যানে যতগুলো ব্রাঞ্চ রয়েছে, তার চেয়ে বেশি ব্রাঞ্চ দরকার হলেই কেবল অতিরিক্ত ব্রাঞ্চের ফি প্রযোজ্য। স্ট্যান্ডার্ড প্ল্যানগুলোতে যথাক্রমে ১, ৩, ৭ ও ১০টি ব্রাঞ্চ অন্তর্ভুক্ত।",
+        "pricing.addon.monthly": "প্রতিটি অতিরিক্ত ব্রাঞ্চ, প্রতি মাসে",
+        "pricing.addon.yearly": "প্রতিটি অতিরিক্ত ব্রাঞ্চ, প্রতি বছরে (বার্ষিক প্ল্যানে)",
+        "pricing.addon.more": "১০টির বেশি ব্রাঞ্চ দরকার? কোটেশনের জন্য আমাদের সাথে যোগাযোগ করুন।",
+        "pricing.discounts.title": "'ডিসকাউন্ট' যেভাবে আপনার জন্য কাজ করে",
+        "pricing.discounts.intro": "ব্যবসায়র রক্ষণাবেক্ষণ ও খরচ আপনার জন্য সহজ ও সুবিধাজনক রাখতে আমরা দিচ্ছি এই ছাড় বা ডিসকাউন্ট।",
+        "pricing.discounts.cols.branches": "ব্রাঞ্চ সংখ্যা",
+        "pricing.discounts.cols.monthly": "মাসিক চার্জ",
+        "pricing.discounts.cols.yearly": "বার্ষিক চার্জ",
+        "pricing.discounts.note": "নোট: স্ট্যান্ডার্ড প্ল্যানের অতিরিক্ত ব্রাঞ্চের চার্জ:",
+        "pricing.discounts.per_month": "প্রতি মাসে",
+        "pricing.discounts.per_year": "প্রতি বছরে",
+        "pricing.cta.title": "ব্যবসার কাজ আরও সহজ করতে প্রস্তুত?",
+        "pricing.cta.subtitle": "<span class=\"nq-brand\">নিকেশ</span> দিয়ে বিক্রয়, ইনভেন্টরি ও ব্রাঞ্চ সামলান আরও গুছিয়ে, আরও সহজে।",
+        "pricing.cta.get_started": "শুরু করুন",
+        "pricing.cta.contact": "আমাদের টিমের সাথে কথা বলুন",
+        // About
+        "about.eyebrow": "আমাদের সম্পর্কে",
+        "about.title": "নিকেশ সম্পর্কে",
+        // FAQ
+        "faq.eyebrow": "প্রশ্নোত্তর",
+        "faq.title": "সচরাচর জিজ্ঞাসা",
+        // Contact
+        "contact.eyebrow": "সাপোর্ট",
+        "contact.title": "যোগাযোগ করুন",
+        "contact.phone_label": "ফোন",
+        "contact.phone": "০১৭১১ ৭৫১ ৬১৪",
+        "contact.email_label": "ইমেইল",
+        "contact.email": "sales@niqesh.com",
+        "contact.address_label": "ঠিকানা",
+        "contact.address": "বাসা ০৮, রোড ১০, সেক্টর ১২, উত্তরা, ঢাকা-১২৩০",
+        "contact.name_label": "নাম",
+        "contact.email_label": "ইমেইল",
+        "contact.message_label": "বার্তা",
+        "contact.send": "পাঠিয়ে দিন",
+        // Final CTA
+        "final_cta.title": "আজই শুরু করুন নিকেশ দিয়ে",
+        "final_cta.subtitle": "ব্যবসার হিসাব রাখুন সহজে, নির্ভুলভাবে, প্রতিদিন।",
+        "final_cta.cta": "যোগাযোগ করুন",
+        // Footer
+        "footer.desc": "ব্যবসার হিসাব রাখার জন্য সহজ, শক্তিশালী অ্যাপ। বাংলাদেশের দোকান ও রেস্টুরেন্টের জন্য তৈরি।",
+        "footer.product": "প্রোডাক্ট",
+        "footer.store": "নিকেশ স্টোর RMS",
+        "footer.dine": "নিকেশ রেস্টুরেন্ট RMS",
+        "footer.pricing": "প্রাইসিং",
+        "footer.features": "ফিচারগুলো",
+        "footer.company": "কোম্পানি",
+        "footer.about": "আমাদের সম্পর্কে",
+        "footer.contact": "যোগাযোগ",
+        "footer.privacy": "গোপনীয়তা নীতি",
+        "footer.terms": "সেবার শর্তাবলী",
+        "footer.support": "সাপোর্ট",
+        "footer.faq": "প্রশ্নোত্তর",
+        "footer.email_support": "ইমেইল সাপোর্ট",
+        "footer.whatsapp": "ওয়াটসঅ্যাপ",
+        "footer.copyright": "&copy; ২০২৫ নিকেশ। সর্বস্বত্ব সংরক্ষিত।",
+        // Features list
+        "features.list": [
+          {icon:"shopping-cart", title:"বিক্রয় সেশন রেকর্ড", desc:"প্রতিটি বিক্রয় সহজে এন্ট্রি করুন, সেশনভিত্তিক হিসাব রাখুন।"},
+          {icon:"calendar-check", title:"প্রি-অর্ডার ও বুকিং রেকর্ড", desc:"আগাম অর্ডার ও বুকিং গুছিয়ে রাখুন, কোনো অর্ডার বাদ যাবে না।"},
+          {icon:"wallet", title:"বাকি ও আদায় রেকর্ড", desc:"গ্রাহকের বাকি ও আদায়ের হিসাব নির্ভুলভাবে রাখুন।"},
+          {icon:"receipt", title:"খরচ রেকর্ড", desc:"ব্যবসায়িক খরচ প্রতিদিন লিপিবদ্ধ করুন এক জায়গায়।"},
+          {icon:"package", title:"ইনভেন্টরি ম্যানেজমেন্ট", desc:"পণ্যের মজুত সবসময় সঠিকভাবে জানুন।"},
+          {icon:"users", title:"ইউজার ম্যানেজমেন্ট", desc:"ম্যানেজার ও সেলসপারসন যুক্ত করে ব্রাঞ্চে দায়িত্ব দিন, কার্যক্রম তদারকি করুন সহজে।"},
+          {icon:"clipboard-clock", title:"বুকিং ম্যানেজমেন্ট", desc:"বুকিং ফলোআপ, এডভান্স পেমেন্ট সহজে ম্যানেজ করুন।"},
+          {icon:"user-cog", title:"একাউন্ট ম্যানেজমেন্ট", desc:"ব্যবসার অ্যাপ একাউন্ট নিজেই এডিট ও রিভাইস করুন।"},
+          {icon:"store", title:"ব্রাঞ্চ ম্যানেজমেন্ট", desc:"একাধিক ব্রাঞ্চের হিসাব ও কার্যক্রম এক জায়গা থেকে দেখুন।"},
+          {icon:"arrow-left-right", title:"ট্রান্সফার ম্যানেজমেন্ট", desc:"ব্রাঞ্চগুলোর মধ্যে পণ্য স্থানান্তরের হিসাব রাখুন।"},
+          {icon:"bell-ring", title:"নোটিফাই", desc:"ম্যানেজমেন্ট ও কর্মীদের সাথে প্রতিষ্ঠানের ভেতরেই যোগাযোগ করুন।"},
+          {icon:"bar-chart-3", title:"দৈনিক, সাপ্তাহিক, মাসিক ও বার্ষিক রিপোর্ট", desc:"ব্যবসার দৈনিক, সাপ্তাহিক, মাসিক ও বার্ষিক প্রতিবেদন হাতের নাগালে।"}
+        ],
+        // Pricing plans
+        "pricing.plans": [
+          {id:"starter", name:"স্টার্টার", branches:"১টি ব্রাঞ্চ", desc:"একটি আউটলেটের ব্যবসার জন্য।", monthly:1500, yearly:15000, save:3000, featured:false},
+          {id:"growth", name:"গ্রোথ", branches:"৩টি ব্রাঞ্চ", desc:"একাধিক লোকেশনে পরিচালিত গ্রোইং বিজনেসের জন্য।", monthly:2500, yearly:25000, save:5000, featured:false},
+          {id:"professional", name:"প্রফেশনাল", branches:"৭টি ব্রাঞ্চ", desc:"বড় হতে থাকা রিটেইল চেইনের জন্য।", monthly:4000, yearly:40000, save:8000, featured:true},
+          {id:"enterprise", name:"এন্টারপ্রাইজ", branches:"১০টি ব্রাঞ্চ", desc:"১০টি ব্রাঞ্চ পর্যন্ত পরিচালনাকারী প্রতিষ্ঠানের জন্য।", monthly:5000, yearly:50000, save:10000, featured:false}
+        ],
+        // Discounts table
+        "pricing.discounts.rows": [
+          {branches:"১", monthly:"৳১,৫০০", yearly_orig:"৳১৮,০০০", yearly_disc:"৳১৫,০০০"},
+          {branches:"৩", monthly:"৳২,৫০০", yearly_orig:"৳৩০,০০০", yearly_disc:"৳২৫,০০০"},
+          {branches:"৭", monthly_orig:"৳৪,৫০০", monthly_disc:"৳৪,০০০", yearly_orig:"৳৫৪,০০০", yearly_disc:"৳৪০,০০০"},
+          {branches:"১০", monthly_orig:"৳৬,০০০", monthly_disc:"৳৫,০০০", yearly_orig:"৳৭২,০০০", yearly_disc:"৳৫০,০০০"}
+        ],
+        // FAQ
+        "faq.list": [
+          {q:"নিকেশ অ্যাপটি কীভাবে ব্যবহার শুরু করব?", a:"go.niqesh.com ভিজিট করে অ্যাপটি ফোনের হোম স্ক্রিনে যুক্ত করলেই ব্যবহার শুরু করতে পারবেন।"},
+          {q:"নিকেশ কি প্লে স্টোর বা অ্যাপ স্টোরে পাওয়া যায়?", a:"না, নিকেশ একটি ওয়েব অ্যাপ। go.niqesh.com থেকে সরাসরি ব্যবহার করা যায়, আলাদা করে ইনস্টলের প্রয়োজন নেই।"},
+          {q:"কোন কোন ডিভাইসে নিকেশ চলে?", a:"সব ডিভাইসেই। পিসি, ফোন ও ট্যাবলেটে, উইন্ডোজ, অ্যান্ড্রয়েড ও আইওএসে নিকেশ নির্ভরযোগ্যভাবে চলে।"},
+          {q:"ইন্টারনেট ছাড়া কি নিকেশ চলে?", a:"হ্যাঁ, চলে। তবে প্রতি ৭২ ঘণ্টায় একবার সিঙ্ক করার পরামর্শ দেওয়া হয়।"},
+          {q:"একাধিক ইউজার কি একসাথে ব্যবহার করতে পারবে?", a:"হ্যাঁ, একাধিক ইউজার যুক্ত করে তাদের কার্যক্রম একসাথে পরিচালনা করা যায়।"},
+          {q:"আমার ব্যবসার তথ্য কি নিরাপদ থাকবে?", a:"হ্যাঁ, আপনার ব্যবসার সব তথ্য সুরক্ষিতভাবে সংরক্ষণ করা হয়।"},
+          {q:"সাবস্ক্রিপশন ফি কত?", a:"সাবস্ক্রিপশন সংক্রান্ত বিস্তারিত জানতে উপরের প্রাইসিং অংশটি দেখুন অথবা আমাদের সাথে যোগাযোগ করুন।"}
+        ],
+        // About
+        "about.content": "নিকেশ একটি উদ্যোগ, যার লক্ষ্য অ্যাকাউন্টিং, প্রোডাক্টিভিটি ও ম্যানেজমেন্ট, এই তিন ক্ষেত্রে বাজারে সহজ ও কার্যকর অ্যাপ সমাধান নিয়ে আসা। আমাদের প্রথম প্রোডাক্ট নিকেশ স্টোর RMS এবং নিকেশ রেস্টুরেন্ট RMS দিয়ে আমরা ছোট ও মাঝারি ব্যবসার প্রতিদিনের হিসাব রাখার কাজ সহজ করছি। সামনে আরও প্রোডাক্ট নিয়ে আসার পরিকল্পনা রয়েছে।"
+      }
+    };
+
+    /* ===== STATE ===== */
+    let currentLang = 'en';
+
+    /* ===== DOM ELEMENTS ===== */
+    const langToggle = document.getElementById('lang-toggle');
+    const langText = document.getElementById('lang-text');
+    const headerLogo = document.getElementById('header-logo');
+    const footerLogo = document.getElementById('footer-logo');
+
+    /* ===== INIT ===== */
+    document.addEventListener('DOMContentLoaded', () => {
+      initLucide();
+      renderPage();
+      setupLangToggle();
+      setupPricingToggle();
+      setupPricingAnimation();
+      setupTicker();
+      setupSmoothScroll();
+      setupAppCards();
+    });
+
+    /* ===== LUCIDE ICONS ===== */
+    function initLucide() {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ===== LANGUAGE TOGGLE ===== */
+    function setupLangToggle() {
+      langToggle.addEventListener('click', () => {
+        currentLang = currentLang === 'en' ? 'bn' : 'en';
+        document.documentElement.lang = currentLang;
+        renderPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function getText(key) {
+      return I18N[currentLang][key] || key;
+    }
+
+    function renderPage() {
+      // Update all data-i18n elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const text = getText(key);
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          el.placeholder = text;
+        } else {
+          el.innerHTML = text;
+        }
+      });
+
+      // Update language button text
+      langText.textContent = currentLang === 'en' ? 'Bn' : 'En';
+
+      // Update logos
+      const logoSrc = currentLang === 'en' ? 'images/logo-en.png' : 'images/logo-bn.png';
+      headerLogo.src = logoSrc;
+      footerLogo.src = logoSrc;
+
+      // Render features
+      renderFeatures();
+
+      // Render pricing plans
+      renderPricingPlans();
+
+      // Render discounts table
+      renderDiscountsTable();
+
+      // Render FAQ
+      renderFAQ();
+
+      // Render about
+      renderAbout();
+
+      // Restart ticker with the current language's quotes
+      setupTicker();
+
+      // Re-initialize Lucide icons
+      initLucide();
+    }
+
+    /* ===== FEATURES ===== */
+    function renderFeatures() {
+      const grid = document.getElementById('features-grid');
+      const features = I18N[currentLang]['features.list'];
+      grid.innerHTML = features.map(f => `
+        <div class="nq-card">
+          <div class="nq-icon-badge"><i data-lucide="${f.icon}" aria-hidden="true"></i></div>
+          <h3>${f.title}</h3>
+          <p>${f.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    /* ===== PRICING PLANS ===== */
+    function renderPricingPlans() {
+      const container = document.getElementById('pricing-plans');
+      const plans = I18N[currentLang]['pricing.plans'];
+      container.innerHTML = plans.map((plan, idx) => `
+        <article class="npp-plan ${plan.featured ? 'npp-plan-featured' : ''}" data-npp-i="${idx}" aria-labelledby="npp-plan-${plan.id}">
+          ${plan.featured ? '<span class="npp-tag" data-i18n="pricing.recommended">Recommended</span>' : ''}
+          <h3 id="npp-plan-${plan.id}">${plan.name}</h3>
+          <p class="npp-branches"><i data-lucide="network" aria-hidden="true"></i><span>${plan.branches}</span></p>
+          <p class="npp-desc">${plan.desc}</p>
+          <div class="npp-pricebox">
+            <div class="npp-price" data-period="monthly">
+              <p class="npp-amount"><span class="npp-sr">${plan.monthly.toLocaleString()} Bangladeshi taka per month</span><span class="npp-cur" aria-hidden="true">৳</span><span class="npp-num" aria-hidden="true">${plan.monthly.toLocaleString()}</span><span class="npp-per" aria-hidden="true">${currentLang === 'en' ? '/month' : '/মাস'}</span></p>
+              <p class="npp-billing" data-i18n="pricing.billed_monthly">Billed monthly</p>
+            </div>
+            <div class="npp-price" data-period="yearly">
+              <p class="npp-amount"><span class="npp-sr">${plan.yearly.toLocaleString()} Bangladeshi taka per year</span><span class="npp-cur" aria-hidden="true">৳</span><span class="npp-num" aria-hidden="true">${plan.yearly.toLocaleString()}</span><span class="npp-per" aria-hidden="true">${currentLang === 'en' ? '/year' : '/বছর'}</span></p>
+              <p class="npp-billing" data-i18n="pricing.billed_yearly">Billed once, upfront</p>
+              <p class="npp-save">${currentLang === 'en' ? 'Save' : 'সাশ্রয়'} ৳${plan.save.toLocaleString()}/${currentLang === 'en' ? 'year' : 'বছর'}</p>
+            </div>
+          </div>
+          <p class="npp-incl"><i data-lucide="check" aria-hidden="true"></i><span data-i18n="pricing.all_features">All core features included</span></p>
+          <a class="npp-btn" href="https://go.niqesh.com" target="_blank" rel="noopener noreferrer" aria-label="${currentLang === 'en' ? 'Get started with ' + plan.name + ' plan' : plan.name + ' প্ল্যান দিয়ে শুরু করুন'}">${currentLang === 'en' ? 'Get Started' : 'শুরু করুন'}</a>
+        </article>
+      `).join('');
+    }
+
+    /* ===== DISCOUNTS TABLE ===== */
+    function renderDiscountsTable() {
+      const tbody = document.getElementById('discounts-table-body');
+      const rows = I18N[currentLang]['pricing.discounts.rows'];
+      tbody.innerHTML = rows.map(row => {
+        const hasMonthlyDisc = row.monthly_orig !== undefined;
+        return `
+          <tr>
+            <th scope="row">${row.branches}</th>
+            <td>${hasMonthlyDisc ? `<del class="npp-was"><span class="npp-sr">${currentLang === 'en' ? 'Original price: ' : 'আগের মূল্য: '}</span>${row.monthly_orig}</del><strong class="npp-now"><span class="npp-sr">${currentLang === 'en' ? 'Discounted price: ' : 'ছাড়ের পর মূল্য: '}</span>${row.monthly_disc}</strong>` : `<strong class="npp-now">${row.monthly}</strong>`}</td>
+            <td><del class="npp-was"><span class="npp-sr">${currentLang === 'en' ? 'Original price: ' : 'আগের মূল্য: '}</span>${row.yearly_orig}</del><strong class="npp-now"><span class="npp-sr">${currentLang === 'en' ? 'Discounted price: ' : 'ছাড়ের পর মূল্য: '}</span>${row.yearly_disc}</strong></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* ===== PRICING TOGGLE ===== */
+    function setupPricingToggle() {
+      const root = document.querySelector('.npp-pricing');
+      const radios = root.querySelectorAll('input[name="npp-billing"]');
+      const status = root.querySelector('#npp-billing-status');
+      const MSG_YEARLY = currentLang === 'en' ? 'Yearly billing selected. Prices are shown per year, billed once upfront.' : 'বার্ষিক বিলিং নির্বাচিত। মূল্য বছরভিত্তিক, একবারে পরিশোধযোগ্য।';
+      const MSG_MONTHLY = currentLang === 'en' ? 'Monthly billing selected. Prices are shown per month.' : 'মাসিক বিলিং নির্বাচিত। মূল্য মাসভিত্তিক।';
+
+      function apply(value, announce) {
+        root.setAttribute('data-billing', value);
+        if (announce && status) {
+          status.textContent = value === 'yearly' ? MSG_YEARLY : MSG_MONTHLY;
+        }
+      }
+
+      let initial = 'monthly';
+      radios.forEach(radio => {
+        if (radio.checked) initial = radio.value;
+        radio.addEventListener('change', () => {
+          if (radio.checked) apply(radio.value, true);
+        });
+      });
+      apply(initial, false);
+      root.classList.add('npp-js');
+    }
+
+    /* ===== PRICING ANIMATION ===== */
+    function setupPricingAnimation() {
+      const root = document.querySelector('.npp-pricing');
+      const plans = root.querySelectorAll('.npp-plan');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window) || !plans.length) return;
+
+      root.classList.add('npp-anim');
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries.filter(e => e.isIntersecting);
+        visible.sort((a, b) => Number(a.target.getAttribute('data-npp-i')) - Number(b.target.getAttribute('data-npp-i')));
+        visible.forEach((entry, index) => {
+          const card = entry.target;
+          const delay = index * 110;
+          card.style.setProperty('--npp-delay', delay + 'ms');
+          card.classList.add('npp-in');
+          observer.unobserve(card);
+          setTimeout(() => card.classList.add('npp-done'), delay + 900);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+      plans.forEach(card => observer.observe(card));
+    }
+
+    /* ===== FAQ ===== */
+    function renderFAQ() {
+      const container = document.getElementById('faq-list');
+      const faqs = I18N[currentLang]['faq.list'];
+      container.innerHTML = faqs.map(faq => `
+        <details class="nq-faq-item">
+          <summary>${faq.q} <i data-lucide="chevron-down" class="nq-chev" aria-hidden="true"></i></summary>
+          <div class="nq-faq-a">${faq.a}</div>
+        </details>
+      `).join('');
+    }
+
+    /* ===== ABOUT ===== */
+    function renderAbout() {
+      const container = document.getElementById('about-content');
+      container.innerHTML = `<p style="text-align:center;">${I18N[currentLang]['about.content']}</p>`;
+    }
+
+    /* ===== TICKER ===== */
+    const TICKER_QUOTES_EN = [
+      "Shop accounts in Bangladesh are moving from notebooks to apps.",
+      "Keep accounts by memory, and forgetting is only natural!",
+      "Demand for retail management software is rising in Bangladesh.",
+      "By the time you find the ledger, the customer is gone!",
+      "18 million businesses, one question: how are you keeping your accounts?",
+      "Lose the pen, lose the accounts!",
+      "Shop accounts are going digital. Is your business ready?",
+      "Just before bed, you remember: today's entry never got made!",
+      "The pen-and-notebook era is over. RMS is the new demand in Bangladesh's businesses!",
+      "One customer on credit is easy to remember, ten gets confusing!",
+      "A business that keeps no accounts does not grow!",
+      "Half an hour gone just flipping pages!",
+      "Profit or loss? Being able to tell is the real capital.",
+      "Reconciling the ledger at month end gives you a headache!",
+      "Business growth without accurate accounts is just a dream!",
+      "When only the employee writes the accounts, the owner is left in the dark!",
+      "Daily accounts move a successful business forward.",
+      "Tear a page, lose the accounts!",
+      "Say goodbye to the trouble of a lost dues ledger!",
+      "Try to remember everything, and something is sure to be forgotten!",
+      "RMS is taking the place of the old dues ledger!",
+      "Two shops, two ledgers, two headaches!",
+      "No more remembering dues. The app keeps the accounts now.",
+      "Fingers tired from counting, and the accounts are still unclear!",
+      "How long will you depend on one torn page?",
+      "Customer dues and the shop's future, may they never be lost together!",
+      "Leave the ledger at home, and the shop's accounts are stuck at home!",
+      "Handwritten accounts have errors. Apps do not.",
+      "Daily sales are hard to remember, but easy to keep in an app.",
+      "Do accounts over tea, and both the tea and the accounts go cold!",
+      "Know before your stock runs out.",
+      "Let one app run your entire shop.",
+      "Save time, ease the accounting stress.",
+      "Staying ahead of the competition takes accurate data.",
+      "Want to understand profit and loss at month end? Keep accounts every day.",
+      "Many sellers, one place for the accounts.",
+      "Your shop's accounts now run on your phone.",
+      "Paper can be lost. Accounts in the app cannot.",
+      "Business growing? Keep the accounts organized too.",
+      "One look at the report shows which way your business is heading.",
+      "No guesswork. Keep accounts with accurate data.",
+      "Miss just one entry and the accounts go haywire!",
+      "Big shop or small, keeping accounts matters for everyone.",
+      "Bangladesh's businesses now place their trust in digital accounts.",
+      "Come up one taka short and the whole day's mood is ruined!"
+    ];
+
+    const TICKER_QUOTES_BN = [
+      "বাংলাদেশে দোকানের হিসাব এখন খাতা থেকে অ্যাপে যাচ্ছে।",
+      "মুখে মুখে হিসাব রাখলে ভুলে যাওয়াটাই স্বাভাবিক!",
+      "রিটেইল ম্যানেজমেন্ট সফটওয়্যারের চাহিদা বাড়ছে বাংলাদেশে।",
+      "খাতা খুঁজতে খুঁজতেই কাস্টমার চলে যায়!",
+      "এক কোটি আশি লাখ ব্যবসা, একটাই প্রশ্ন, হিসাব রাখছেন কীভাবে?",
+      "কলম হারালে হিসাবও হারায়!",
+      "দোকানের হিসাব ডিজিটাল হচ্ছে, আপনার ব্যবসা কি প্রস্তুত?",
+      "রাতে ঘুমানোর আগে মনে পড়ে, আজকের এন্ট্রিটা করা হয়নি!",
+      "খাতা কলমের যুগ শেষ, RMS বাংলাদেশের ব্যবসায় নতুন চাহিদা!",
+      "একজন বাকি রাখলে মনে থাকে, দশজন রাখলে গুলিয়ে যায়!",
+      "যে হিসাব রাখা হয় না, সেই ব্যবসা বাড়ে না!",
+      "পাতা উল্টাতে উল্টাতেই আধা ঘণ্টা শেষ!",
+      "লাভ হচ্ছে না লোকসান, বলতে পারার ক্ষমতাই আসল পুঁজি।",
+      "মাস শেষে খাতা মেলাতে গিয়েই মাথা ধরে যায়!",
+      "সঠিক হিসাব ছাড়া ব্যবসার প্রবৃদ্ধি কল্পনা মাত্র!",
+      "কর্মচারী হিসাব লিখলে মালিকের চোখ থাকে অন্ধকারে!",
+      "প্রতিদিনের হিসাব সফল ব্যবসাকে এগিয়ে নেয়।",
+      "খাতার পাতা ছিঁড়ে গেলে হিসাবও উধাও!",
+      "দোকানের বাকি খাতা হারিয়ে যাওয়ার বিরম্বনা ঘুচে যাক!",
+      "মনে রাখার চেষ্টা করলেই একটা কিছু ঠিক ভুলে যাওয়া হয়!",
+      "পুরনো বাকি খাতার জায়গা নিচ্ছে আরএমএস!",
+      "দুই দোকান চালালে দুই খাতা, দুই মাথাব্যথা!",
+      "বাকি মনে রাখা আর নয়, এখন হিসাব রাখবে অ্যাপ।",
+      "গুনতে গুনতে আঙুল ক্লান্ত, হিসাব তবু অস্পষ্ট!",
+      "একটা ছেঁড়া পাতার ভরসায় আর কত দিন?",
+      "গ্রাহকের বাকি, দোকানের ভবিষ্যৎ, একসূত্রে হারিয়ে না যাক!",
+      "খাতা বাসায় ফেলে এলে দোকানের হিসাবও বাসায় আটকে!",
+      "হাতে লেখা হিসাবে ভুল হয়, অ্যাপে হয় না।",
+      "প্রতিদিনের বিক্রয় মনে রাখা কঠিন, অ্যাপে রাখা সহজ।",
+      "চা খেতে খেতে হিসাব করলে চা ও হিসাব দুটোই ঠান্ডা হয়ে যায়!",
+      "স্টক ফুরিয়ে যাওয়ার আগেই জানা জরুরি।",
+      "একটা অ্যাপেই চলুক আপনার পুরো দোকান।",
+      "সময় বাঁচান, হিসাবের চাপ কমান।",
+      "প্রতিযোগিতায় এগিয়ে থাকতে দরকার সঠিক তথ্য।",
+      "মাস শেষে লাভ ক্ষতি বুঝতে চান? হিসাব রাখুন প্রতিদিন।",
+      "বিক্রেতা অনেক, হিসাব হোক এক জায়গায়।",
+      "ফোনেই এখন চলবে আপনার দোকানের হিসাব।",
+      "কাগজ হারাতে পারে, অ্যাপের হিসাব হারায় না।",
+      "ব্যবসা বড় হচ্ছে? হিসাবও হোক গোছানো।",
+      "রিপোর্ট দেখলেই বোঝা যাবে ব্যবসা কোন দিকে যাচ্ছে।",
+      "আন্দাজে নয়, হিসাব রাখুন সঠিক তথ্যে।",
+      "একটা এন্ট্রি বাদ পড়লেই হিসাব গড়বড়!",
+      "দোকান বড় হোক বা ছোট, হিসাব রাখা জরুরি সবার জন্য।",
+      "ডিজিটাল হিসাবেই এখন ভরসা রাখছে বাংলাদেশের ব্যবসা।",
+      "একটা টাকা কম বুঝলেই সারাদিনের মেজাজ খারাপ!"
+    ];
+
+    /* Ticker state: setupTicker() is restartable so switching language
+       swaps the quotes (EN <-> BN) instead of keeping the old list cycling. */
+    let nqTickerRun = 0;
+    let nqTickerTimers = [];
+    let nqTickerReserve = null;
+    let nqTickerResizeBound = false;
+
+    function setupTicker() {
+      const el = document.getElementById('nq-ticker-text');
+      if (!el) return;
+
+      nqTickerTimers.forEach(t => clearTimeout(t));
+      nqTickerTimers = [];
+      const myRun = ++nqTickerRun;
+      const later = (fn, ms) => {
+        const id = setTimeout(() => { if (myRun === nqTickerRun) fn(); }, ms);
+        nqTickerTimers.push(id);
+      };
+
+      const quotes = currentLang === 'en' ? TICKER_QUOTES_EN : TICKER_QUOTES_BN;
+      const ENTER_MS = 600;
+      const HOLD_MS = 4000;
+      const EXIT_MS = 600;
+      let i = 0;
+      const box = el.parentNode;
+
+      function reserveSpace() {
+        const current = el.textContent;
+        box.style.minHeight = '';
+        let tallest = parseFloat(window.getComputedStyle(box).minHeight) || 0;
+        quotes.forEach(text => {
+          el.textContent = text;
+          tallest = Math.max(tallest, el.offsetHeight);
+        });
+        el.textContent = current;
+        box.style.minHeight = tallest + 'px';
+      }
+      nqTickerReserve = reserveSpace;
+
+      function showNext() {
+        if (myRun !== nqTickerRun) return;
+        el.textContent = quotes[i];
+        el.classList.remove('nq-show');
+        void el.offsetWidth;
+        requestAnimationFrame(() => { if (myRun === nqTickerRun) el.classList.add('nq-show'); });
+
+        later(() => {
+          el.classList.remove('nq-show');
+        }, ENTER_MS + HOLD_MS);
+
+        later(() => {
+          i = (i + 1) % quotes.length;
+          showNext();
+        }, ENTER_MS + HOLD_MS + EXIT_MS);
+      }
+
+      reserveSpace();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => { if (myRun === nqTickerRun) reserveSpace(); });
+      }
+      if (!nqTickerResizeBound) {
+        nqTickerResizeBound = true;
+        let rt;
+        window.addEventListener('resize', () => {
+          clearTimeout(rt);
+          rt = setTimeout(() => { if (nqTickerReserve) nqTickerReserve(); }, 200);
+        });
+      }
+      showNext();
+    }
+
+    /* ===== APP CARDS: TAP TO SHOW DETAIL BOX BELOW ===== */
+    function setupAppCards() {
+      const cards = document.querySelectorAll('.nap-btn[aria-controls]');
+      cards.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          if (!panel) return;
+          const willOpen = panel.hidden;
+          cards.forEach(b => {
+            b.setAttribute('aria-expanded', 'false');
+            const p = document.getElementById(b.getAttribute('aria-controls'));
+            if (p) p.hidden = true;
+          });
+          if (willOpen) {
+            panel.hidden = false;
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    }
+
+    /* ===== SMOOTH SCROLL OFFSET ===== */
+    function setupSmoothScroll() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            const headerHeight = document.querySelector('.nq-header').offsetHeight;
+            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    /* ===== FORM SUBMISSION ===== */
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      const btn = this.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i data-lucide="loader" aria-hidden="true" style="animation:spin 1s linear infinite;"></i><span>' + (currentLang === 'en' ? 'Sending...' : 'পাঠাচ্ছি...') + '</span>';
+      btn.disabled = true;
+      initLucide();
+    });
+
+    // Add spin animation for loader
+    const style = document.createElement('style');
+    style.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
